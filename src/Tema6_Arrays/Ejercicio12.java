@@ -22,33 +22,33 @@ public class Ejercicio12 {
 
 
             switch (selection) {
-                    case 'a':
-                        System.out.print("Los valores son los siguientes : [");
-                        for (double values : value) {
-                            System.out.print(values + ", ");
+                case 'a':
+                    System.out.print("Los valores son los siguientes : [");
+                    for (double values : value) {
+                        System.out.print(values + ", ");
+                    }
+                    System.out.println("]");
+                    break;
+
+                case 'b':
+                    System.out.println("¿que valor quieres introducir?");
+                    number = sc.nextDouble();
+                    System.out.println("¿En que posicion lo quieres introducir? (0-9)");
+                    position = sc.nextInt();
+                    if (position < 0 || position > 10) {
+                        System.out.println("posicion inválida");
+                        while (position < 0 || position > 10) {
+                            position = sc.nextInt();
                         }
-                        System.out.println("]");
-                        break;
+                    }
+                    value[position] = number;
+                    break;
 
-                    case 'b':
-                        System.out.println("¿que valor quieres introducir?");
-                        number = sc.nextDouble();
-                        System.out.println("¿En que posicion lo quieres introducir? (0-9)");
-                        position = sc.nextInt();
-                        if (position < 0 || position > 10){
-                            System.out.println("posicion inválida");
-                            while (position < 0 || position > 10){
-                                position = sc.nextInt();
-                            }
-                        }
-                        value[position] = number;
-                        break;
+                case 'c':
+                    break;
 
-                    case 'c':
-                        break;
-
-                    default:
-                        System.out.println("Valor inválido");
+                default:
+                    System.out.println("Valor inválido");
             }
         }
     }

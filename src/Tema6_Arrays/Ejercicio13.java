@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Ejercicio13 {
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        double [] vector;
+        double[] vector;
         double paso, valor;
         int tamanio;
 
@@ -17,13 +17,13 @@ public class Ejercicio13 {
         tamanio = sc.nextInt();
         vector = new double[tamanio];
 
-        for (int i = 0 ; i<vector.length;i++){
+        for (int i = 0; i < vector.length; i++) {
             vector[i] = valor;
             valor = valor + paso;
         }
 
         System.out.print("Los valores son [");
-        for(double valores:vector){
+        for (double valores : vector) {
             System.out.print(valores + ", ");
         }
         System.out.println("]");

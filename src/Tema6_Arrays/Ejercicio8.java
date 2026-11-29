@@ -16,7 +16,7 @@ public class Ejercicio8 {
             numbers[i] = (int) (Math.random() * 100);
         }
 
-        for (int number : numbers){
+        for (int number : numbers) {
             if (number == real) {
                 n++;
             }

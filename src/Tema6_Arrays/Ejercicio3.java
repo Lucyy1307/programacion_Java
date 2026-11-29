@@ -8,10 +8,10 @@ public class Ejercicio3 {
         int[] numbers = new int[10];
         int max = -999;
 
-        for (int i = 0; i < 10; i++){
+        for (int i = 0; i < 10; i++) {
             numbers[i] = sc.nextInt();
-            for(int number : numbers){
-                max = Math.max(max,number);
+            for (int number : numbers) {
+                max = Math.max(max, number);
             }
         }
         System.out.println(max);

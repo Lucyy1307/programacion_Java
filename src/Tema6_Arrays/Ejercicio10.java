@@ -37,8 +37,8 @@ public class Ejercicio10 {
 
         med = med / medidas.length;
 
-        System.out.println("La altura máxima es = "+ max);
-        System.out.println("La altura mínima es = "+ min);
+        System.out.println("La altura máxima es = " + max);
+        System.out.println("La altura mínima es = " + min);
         System.out.printf("La media de altura es = %.2f", med);
     }
 }

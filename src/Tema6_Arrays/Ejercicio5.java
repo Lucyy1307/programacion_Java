@@ -11,12 +11,12 @@ public class Ejercicio5 {
 
         System.out.print("Escribe los números ");
 
-        for (int i = 0; i< num.length;i++){
+        for (int i = 0; i < num.length; i++) {
             System.out.print("= ");
             num[i] = sc.nextInt();
             suma = suma + num[i];
         }
-        resultado = (double)suma/num.length;
-        System.out.println("El resultado es = "+ resultado);
+        resultado = (double) suma / num.length;
+        System.out.println("El resultado es = " + resultado);
     }
 }
