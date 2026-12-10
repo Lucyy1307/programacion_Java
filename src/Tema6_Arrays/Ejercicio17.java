@@ -7,8 +7,6 @@ public class Ejercicio17 {
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int[] alpha = new int[10], beta = new int[10];
-        int equalities = 0;
-        boolean equal = false;
 
         System.out.println("Escribe la primera cadena de números");
         for (int i = 0; i < alpha.length; i++) {

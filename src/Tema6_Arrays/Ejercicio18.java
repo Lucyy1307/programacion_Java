@@ -10,8 +10,8 @@ public class Ejercicio18 {
             vector[i] = (int) (Math.random() * 10);
         }
         System.out.println(Arrays.toString(vector));
-
-
+        Arrays.sort(vector);
+        System.out.println(Arrays.toString(vector));
     }
 
 }
