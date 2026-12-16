@@ -3,7 +3,7 @@ package Tema6_Arrays;
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class Ejercicio_Primos {
+public class Ejercicio_primo {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int[] lista;
