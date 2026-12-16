@@ -12,8 +12,15 @@ public class Ejercicio_Primos {
         int numEspacios;
         boolean comprobante = false;
 
-        System.out.println("¿Como de largo quieres el array?");
-        numEspacios = sc.nextInt();
+
+        do {
+            System.out.println("¿Hasta que número quieres que busque los primos?");
+            numEspacios = sc.nextInt();
+            if (numEspacios <= 0) {
+                System.out.println("System error, Introduce un número válido");
+            }
+        } while (numEspacios <= 0);
+
         lista = new int[numEspacios];
         numEspacios = 0;
 
@@ -23,8 +30,8 @@ public class Ejercicio_Primos {
 
         for (int i = 0; i < lista.length; i++) {
 
-            for(int j = 1; j <= marcado.length; j++){
-                if (lista[i] % marcado[j-1] == 0) {
+            for (int j = 1; j <= marcado.length; j++) {
+                if (lista[i] % marcado[j - 1] == 0) {
                     comprobante = true;
                     break;
                 }
