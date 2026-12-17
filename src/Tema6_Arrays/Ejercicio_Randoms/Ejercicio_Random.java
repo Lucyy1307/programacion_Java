@@ -1,4 +1,4 @@
-package Tema6_Arrays;
+package Tema6_Arrays.Ejercicio_Randoms;
 
 import java.util.Arrays;
 import java.util.Scanner;
