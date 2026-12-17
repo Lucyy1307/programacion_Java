@@ -1,4 +1,4 @@
-package Tema6_Arrays;
+package Tema6_Arrays.A;
 
 import java.util.Scanner;
 

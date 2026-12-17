@@ -1,6 +1,5 @@
-package Tema6_Arrays;
+package Tema6_Arrays.A;
 
-import java.util.Collections;
 import java.util.Scanner;
 import java.util.Arrays;
 

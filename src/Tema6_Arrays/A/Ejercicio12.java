@@ -1,6 +1,5 @@
-package Tema6_Arrays;
+package Tema6_Arrays.A;
 
-import java.util.Locale;
 import java.util.Scanner;
 
 public class Ejercicio12 {
