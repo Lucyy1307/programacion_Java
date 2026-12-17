@@ -13,7 +13,10 @@ public class Ejercicio_Random {
         do {
             System.out.print("¿Qué número quieres buscar? : ");
             buscador = sc.nextInt();
-        } while (buscador < 0 || buscador > 10);
+            if (buscador <= 0 || buscador >= 10) {
+                System.out.println("Numero invalido prueba de nuevo");
+            }
+        } while (buscador <= 0 || buscador >= 10);
 
         for (int i = 0, j = 0; i < lista.length; i++) {
             lista[i] = (int) (Math.random() * 10);
@@ -24,18 +27,18 @@ public class Ejercicio_Random {
                 j++;
             }
         }
-        if (iguales.length <= 0){
+        if (iguales.length == 0) {
             System.out.println("No se ha encontrado ningún número igual");
             System.exit(0);
         }
 
         System.out.print("Las posiciones son : ");
-        for(int i = 0 ; i<iguales.length;i++){
+        for (int i = 0; i < iguales.length; i++) {
             System.out.print(iguales[i]);
-            if(i+1 != iguales.length){
-                if (i < iguales.length-2){
-                    System.out.print(" , ");
-                }else{
+            if (i + 1 != iguales.length) {
+                if (i < iguales.length - 2) {
+                    System.out.print(", ");
+                } else {
                     System.out.print(" y ");
                 }
             }
