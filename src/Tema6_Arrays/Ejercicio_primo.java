@@ -16,12 +16,12 @@ public class Ejercicio_primo {
         do {
             System.out.println("¿Hasta que número quieres que busque los primos?");
             numEspacios = sc.nextInt();
-            if (numEspacios <= 0) {
+            if (numEspacios <= 1) {
                 System.out.println("System error, Introduce un número válido");
             }
-        } while (numEspacios <= 0);
+        } while (numEspacios <= 1);
 
-        lista = new int[numEspacios];
+        lista = new int[numEspacios-1];
         numEspacios = 0;
 
         for (int i = 2; i < lista.length + 2; i++) {
