@@ -11,24 +11,24 @@ public class Ejercicio_ClinicaDental {
         String[] listaEspera = new String[largoLista];
         String menu =
                 """
-                       \s
-                        ======== Clínica Ontodológica // Daniel Moreno ========\s
-                        1-Nuevo paciente\s
-                        2-Ver lista de pacientes\s
-                        3-Recibir nuevo paciente\s
-                        4-Nueva urgencia\s
-                        0-Salir""";
+                        \s
+                         ======== Clínica Ontodológica // Daniel Moreno ========\s
+                         1-Nuevo paciente\s
+                         2-Ver lista de pacientes\s
+                         3-Recibir nuevo paciente\s
+                         4-Nueva urgencia\s
+                         0-Salir""";
 
-        String introducText = "Introduzca su opción : ";
         String nombre;
         String consulta = null;
         int opcion = 7;
+        int urgencia = 0;
 
 
         while (opcion != 0) {
             do {
                 System.out.print(menu);
-                System.out.printf("%n %30s", introducText);
+                System.out.printf("%n %30s", "Introduzca su opción : ");
                 opcion = sc.nextInt();
 
                 if (opcion < 0 || opcion > 4) {
@@ -82,10 +82,29 @@ public class Ejercicio_ClinicaDental {
                     } else {
                         System.out.println("La lista de espera esta vacía, no hay pacientes");
                     }
-                    break;
+                    if (urgencia>0) {
+                        listaEspera = Arrays.copyOf(listaEspera, (listaEspera.length-1));
+                        urgencia --;
+                }
+                break;
 
                 case 4:
+                    System.out.print("\nIntroduce tu nombre : ");
+                    sc.nextLine();
+                    nombre = sc.nextLine();
 
+                    listaEspera = Arrays.copyOf(listaEspera,(listaEspera.length+1));
+                    for (int i = 0; i < listaEspera.length; i++) {
+                        if (i <listaEspera.length-1) {
+                            continue;
+                        }
+                        //PONER LIMITADOR, RELLENA HASTA EL INFINITO
+                        listaEspera[i + 1] = listaEspera[i];
+                    }
+
+                    listaEspera[0] = nombre;
+                    urgencia++;
+                    break;
             }
         }
     }
