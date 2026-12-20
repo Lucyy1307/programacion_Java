@@ -107,5 +107,6 @@ public class Ejercicio_ClinicaDental {
                     break;
             }
         }
+        System.out.println("Saliendo del programa, buenas tardes");
     }
 }
