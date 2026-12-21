@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Ejercicio_ClinicaDental {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        final int LARGO_LISTA = 10;
+        final int LARGO_LISTA = 4;
         String[] listaEspera = new String[LARGO_LISTA];
         String menu =
                 """
@@ -20,10 +20,11 @@ public class Ejercicio_ClinicaDental {
                          0-Salir""";
 
         String nombre;
+        String nombreUrgencia;
         String consulta = null;
         int opcion = 7;
         int urgencia = 0;
-        int relleno = 0;
+        boolean relleno = false;
 
 
         while (opcion != 0) {
@@ -83,10 +84,17 @@ public class Ejercicio_ClinicaDental {
                     } else {
                         System.out.println("La lista de espera esta vacía, no hay pacientes");
                     }
-                    if (relleno > 0) {
-                        listaEspera = Arrays.copyOf(listaEspera, (listaEspera.length - 1));
-                        relleno--;
+                    for (String espera : listaEspera) {
+                        if (espera != null) {
+                            relleno = true;
+                        } else {
+                            relleno = false;
+                        }
                     }
+                    if (!relleno) {
+                        listaEspera = Arrays.copyOf(listaEspera, (listaEspera.length - 1));
+                    }
+                    urgencia--;
                     break;
 
                 case 4:
@@ -94,23 +102,26 @@ public class Ejercicio_ClinicaDental {
                     sc.nextLine();
                     nombre = sc.nextLine();
 
-                    for (int i = 0; i < listaEspera.length; i++) {
-                        if (listaEspera[i] != null) {
-                            relleno++;
+                    for (String espera : listaEspera) {
+                        if (espera != null) {
+                            relleno = true;
+                        } else {
+                            relleno = false;
                         }
                     }
-                    if (relleno == listaEspera.length) {
-                        listaEspera = Arrays.copyOf(listaEspera, listaEspera.length + 1);
+                    if (relleno) {
+                        listaEspera = Arrays.copyOf(listaEspera, (listaEspera.length + 1));
+                        relleno = false;
                     }
 
                     for (int i = 0; i < listaEspera.length; i++) {
-                        if (i < listaEspera.length - 1 && i > 0) {
-                            listaEspera[i + 1 + urgencia] = listaEspera[i + urgencia];
-                            listaEspera[i + urgencia] = listaEspera[i - 1 + urgencia];
-                            break;
+                        if (i == 0) {
+                            continue;
+                        }
+                        if (i < listaEspera.length-urgencia) {
+                            listaEspera[listaEspera.length - i] = listaEspera[listaEspera.length - i - 1];
                         }
                     }
-
                     listaEspera[urgencia] = nombre;
                     urgencia++;
                     break;
