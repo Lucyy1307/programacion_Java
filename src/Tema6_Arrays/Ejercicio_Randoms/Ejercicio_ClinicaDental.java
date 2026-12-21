@@ -118,7 +118,7 @@ public class Ejercicio_ClinicaDental {
                         if (i == 0) {
                             continue;
                         }
-                        if (i < listaEspera.length-urgencia) {
+                        if (i < listaEspera.length - urgencia) {
                             listaEspera[listaEspera.length - i] = listaEspera[listaEspera.length - i - 1];
                         }
                     }
