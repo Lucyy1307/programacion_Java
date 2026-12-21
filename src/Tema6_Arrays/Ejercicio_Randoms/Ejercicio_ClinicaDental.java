@@ -7,8 +7,8 @@ import java.util.Scanner;
 public class Ejercicio_ClinicaDental {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int largoLista = 2;
-        String[] listaEspera = new String[largoLista];
+        final int LARGO_LISTA = 10;
+        String[] listaEspera = new String[LARGO_LISTA];
         String menu =
                 """
                         \s
@@ -23,6 +23,7 @@ public class Ejercicio_ClinicaDental {
         String consulta = null;
         int opcion = 7;
         int urgencia = 0;
+        int relleno = 0;
 
 
         while (opcion != 0) {
@@ -82,27 +83,35 @@ public class Ejercicio_ClinicaDental {
                     } else {
                         System.out.println("La lista de espera esta vacía, no hay pacientes");
                     }
-                    if (urgencia>0) {
-                        listaEspera = Arrays.copyOf(listaEspera, (listaEspera.length-1));
-                        urgencia --;
-                }
-                break;
+                    if (relleno > 0) {
+                        listaEspera = Arrays.copyOf(listaEspera, (listaEspera.length - 1));
+                        relleno--;
+                    }
+                    break;
 
                 case 4:
                     System.out.print("\nIntroduce tu nombre : ");
                     sc.nextLine();
                     nombre = sc.nextLine();
 
-                    listaEspera = Arrays.copyOf(listaEspera,(listaEspera.length+1));
                     for (int i = 0; i < listaEspera.length; i++) {
-                        if (i <listaEspera.length-1) {
-                            continue;
+                        if (listaEspera[i] != null) {
+                            relleno++;
                         }
-                        //PONER LIMITADOR, RELLENA HASTA EL INFINITO
-                        listaEspera[i + 1] = listaEspera[i];
+                    }
+                    if (relleno == listaEspera.length) {
+                        listaEspera = Arrays.copyOf(listaEspera, listaEspera.length + 1);
                     }
 
-                    listaEspera[0] = nombre;
+                    for (int i = 0; i < listaEspera.length; i++) {
+                        if (i < listaEspera.length - 1 && i > 0) {
+                            listaEspera[i + 1 + urgencia] = listaEspera[i + urgencia];
+                            listaEspera[i + urgencia] = listaEspera[i - 1 + urgencia];
+                            break;
+                        }
+                    }
+
+                    listaEspera[urgencia] = nombre;
                     urgencia++;
                     break;
             }
